@@ -1,0 +1,81 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_MERGE_REQUEST_ID
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/i'
+
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+default:
+  image: node:13-alpine
+  before_script:
+    - yarn install
+  cache:
+    paths:
+      - node_modules/
+
+eslint:
+  stage: lint
+  script:
+    - yarn lint:js
+
+stylelint:
+  stage: lint
+  script:
+    - yarn lint:style
+
+test:
+  stage: test
+  script:
+    - yarn test
+
+build:
+  stage: build
+  script:
+    - yarn generate
+  artifacts:
+    paths:
+      - dist
+
+.deploy: &deploy
+  stage: deploy
+  before_script:
+    - yarn global add netlify-cli
+  after_script:
+    - echo $CI_ENVIRONMENT_URL
+  dependencies:
+    - build
+
+deploy_branch:
+  <<: *deploy
+  script:
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --alias $CI_COMMIT_REF_SLUG
+  environment:
+    name: $CI_COMMIT_REF_NAME
+    url: 'https://$CI_COMMIT_REF_SLUG--$NETLIFY_BASE_DOMAIN'
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+deploy_mr_preview:
+  <<: *deploy
+  script:
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --alias MR-$CI_MERGE_REQUEST_ID
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+  environment:
+    name: MR-$CI_MERGE_REQUEST_ID
+    url: 'https://MR-$CI_MERGE_REQUEST_ID--$NETLIFY_BASE_DOMAIN'
+
+deploy_to_production:
+  <<: *deploy
+  script:
+    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --prod
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/i'
+  environment:
+    name: production
+    url: 'https://$NETLIFY_BASE_DOMAIN'
