@@ -1,7 +1,6 @@
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH
-    - if: $CI_MERGE_REQUEST_ID
     - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/i'
 
 stages:
@@ -54,21 +53,11 @@ deploy_branch:
   <<: *deploy
   script:
     - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --alias $CI_COMMIT_REF_SLUG
+  rules:
+    - if: $CI_COMMIT_BRANCH
   environment:
     name: $CI_COMMIT_REF_NAME
     url: 'https://$CI_COMMIT_REF_SLUG--$NETLIFY_BASE_DOMAIN'
-  rules:
-    - if: $CI_COMMIT_BRANCH
-
-deploy_mr_preview:
-  <<: *deploy
-  script:
-    - netlify deploy --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN --alias MR-$CI_MERGE_REQUEST_ID
-  rules:
-    - if: $CI_MERGE_REQUEST_ID
-  environment:
-    name: MR-$CI_MERGE_REQUEST_ID
-    url: 'https://MR-$CI_MERGE_REQUEST_ID--$NETLIFY_BASE_DOMAIN'
 
 deploy_to_production:
   <<: *deploy
