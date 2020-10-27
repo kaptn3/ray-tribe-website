@@ -1,20 +1,22 @@
 <template>
-  <div class="app">
-    <Container border> Текст </Container>
-    <Container white> Текст </Container>
+  <div class="container">
+    <Header></Header>
   </div>
 </template>
 
 <script lang="ts">
 import Vue from 'vue'
-import Container from '~/components/Container.vue'
+import Header from '~/components/Header.vue'
 
 export default Vue.extend({
-  components: { Container },
+  components: { Header },
 })
 </script>
-<style scoped>
-.app {
-  background: var(--color-dark);
+<style>
+.container {
+  margin: 0 auto;
+  min-width: 320px;
+  height: 100vh;
+  background: #171717;
 }
 </style>
