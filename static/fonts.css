@@ -1,0 +1,47 @@
+@font-face {
+  font-family: Source Sans Pro;
+  src: url(/fonts/SourceSansPro/SourceSansPro-Regular.eot);
+  src: local(Source Sans Pro Regular), local('SourceSansPro-Regular'),
+  url(/fonts/SourceSansPro/SourceSansPro-Regular.eot?#iefix) format('embedded-opentype'),
+  url(/fonts/SourceSansPro/SourceSansPro-Regular.woff2) format('woff2'),
+  url(/fonts/SourceSansPro/SourceSansPro-Regular.woff) format('woff'),
+  url(/fonts/SourceSansPro/SourceSansPro-Regular.ttf) format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Source Sans Pro;
+  src: url(/fonts/SourceSansPro/SourceSansPro-SemiBold.eot);
+  src: local(Source Sans Pro SemiBold), local('SourceSansPro-SemiBold'),
+  url(/fonts/SourceSansPro/SourceSansPro-SemiBold.eot?#iefix) format('embedded-opentype'),
+  url(/fonts/SourceSansPro/SourceSansPro-SemiBold.woff2) format('woff2'),
+  url(/fonts/SourceSansPro/SourceSansPro-SemiBold.woff) format('woff'),
+  url(/fonts/SourceSansPro/SourceSansPro-SemiBold.ttf) format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url(/fonts/Montserrat/Montserrat-Bold.eot);
+  src: local(Montserrat Bold), local('Montserrat-Bold'),
+  url(/fonts/Montserrat/Montserrat-Bold.eot?#iefix) format('embedded-opentype'),
+  url(/fonts/Montserrat/Montserrat-Bold.woff2) format('woff2'),
+  url(/fonts/Montserrat/Montserrat-Bold.woff) format('woff'),
+  url(/fonts/Montserrat/Montserrat-Bold.ttf) format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url(/fonts/Montserrat/Montserrat-Regular.eot);
+  src: local(Montserrat Regular), local('Montserrat-Regular'),
+  url(/fonts/Montserrat/Montserrat-Regular.eot?#iefix) format('embedded-opentype'),
+  url(/fonts/Montserrat/Montserrat-Regular.woff2) format('woff2'),
+  url(/fonts/Montserrat/Montserrat-Regular.woff) format('woff'),
+  url(/fonts/Montserrat/Montserrat-Regular.ttf) format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
