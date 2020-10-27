@@ -2,6 +2,7 @@
   --color-white: #fff;
   --color-dark: #171717;
   --color-grey: rgba(255, 255, 255, 0.5);
+  --color-border: #3D3D3D;
   --size-medium: 16px;
   --size-semilarge: 20px;
   --size-large: 54px;
@@ -11,6 +12,9 @@
   --weight-bold: 700;
   --font-1: 'Montserrat', sans-serif;
   --font-2: 'Source Sans Pro', sans-serif;
+  --container-width: 1350px;
+  --tablet: 768px;
+  --mobile: 375px;
 }
 
 @media (max-width: 768px) {
