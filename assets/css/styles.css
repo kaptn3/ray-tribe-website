@@ -1,0 +1,44 @@
+:root {
+  --color-white: #fff;
+  --color-dark: #171717;
+  --color-grey: rgba(255, 255, 255, 0.5);
+  --size-medium: 16px;
+  --size-semilarge: 20px;
+  --size-large: 54px;
+  --size-xlarge: 60px;
+  --weight-normal: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --font-1: 'Montserrat', sans-serif;
+  --font-2: 'Source Sans Pro', sans-serif;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --size-medium: 14px;
+    --size-semilarge: 18px;
+    --size-large: 36px;
+    --size-xlarge: 36px;
+  }
+}
+
+@media (max-width: 375px) {
+  :root {
+    --size-medium: 13px;
+    --size-semilarge: 15px;
+    --size-large: 26px;
+    --size-xlarge: 26px;
+  }
+}
+
+html {
+  font-family: var(--font-1);
+  font-size: var(--size-medium);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
