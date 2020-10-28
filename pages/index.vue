@@ -7,7 +7,9 @@
     <Container border>
       <ProjectList />
     </Container>
-    <Container>Text</Container>
+    <Container white>
+      <FormSection />
+    </Container>
   </div>
 </template>
 
@@ -17,9 +19,10 @@ import Header from '~/components/Header.vue'
 import Container from '~/components/Container.vue'
 import ProjectList from '~/components/Project/ProjectList.vue'
 import Hero from '~/components/Hero.vue'
+import FormSection from '~/components/Form/FormSection.vue'
 
 export default Vue.extend({
-  components: { Hero, ProjectList, Container, Header },
+  components: { FormSection, Hero, ProjectList, Container, Header },
 })
 </script>
 <style>
