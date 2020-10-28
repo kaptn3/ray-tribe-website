@@ -31,7 +31,7 @@
         </li>
       </ul>
       <div class="header-menu__buttons">
-        <button title="Обсудить проект" class="discuss-button">Обсудить проект</button>
+        <AButton title="Обсудить проект" class="discuss-button">Обсудить проект</AButton>
         <button class="nav-button"><span class="nav-button__icon"></span></button>
       </div>
     </div>
@@ -39,8 +39,10 @@
 </template>
 
 <script>
+import AButton from '~/components/Typography/Button'
 export default {
   name: 'Header',
+  components: { AButton },
 }
 </script>
 
@@ -102,16 +104,7 @@ a {
 }
 
 .discuss-button {
-  width: 200px;
-  padding: 13px 0;
-  font-family: var(--font-2);
-  font-weight: var(--weight-semibold);
-  font-size: var(--size-medium);
-  line-height: 150%;
-  background: var(--color-white);
-  cursor: pointer;
   margin-right: 50px;
-  border: none;
 }
 
 .nav-button {
