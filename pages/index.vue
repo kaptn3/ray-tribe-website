@@ -1,22 +1,29 @@
 <template>
-  <div class="container">
-    <Header></Header>
+  <div class="app">
+    <Container>
+      <Header></Header>
+      <Hero />
+    </Container>
+    <Container border>
+      <ProjectList />
+    </Container>
+    <Container>Text</Container>
   </div>
 </template>
 
 <script lang="ts">
 import Vue from 'vue'
 import Header from '~/components/Header.vue'
+import Container from '~/components/Container.vue'
+import ProjectList from '~/components/Project/ProjectList.vue'
+import Hero from '~/components/Hero.vue'
 
 export default Vue.extend({
-  components: { Header },
+  components: { Hero, ProjectList, Container, Header },
 })
 </script>
 <style>
-.container {
-  margin: 0 auto;
-  min-width: 320px;
-  height: 100vh;
-  background: #171717;
+.app {
+  background: var(--color-dark);
 }
 </style>

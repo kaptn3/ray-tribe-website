@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <header class="header">
     <div class="header-logo"></div>
     <div class="header-menu">
       <ul class="header-menu__links">
@@ -35,7 +35,7 @@
         <button class="nav-button"><span class="nav-button__icon"></span></button>
       </div>
     </div>
-  </div>
+  </header>
 </template>
 
 <script>
@@ -45,15 +45,17 @@ export default {
 </script>
 
 <style scoped>
-.container {
+.header {
+  font-family: var(--font-2);
+  font-weight: var(--weight-semibold);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   min-height: 70px;
-  padding: 0 30px;
   padding-top: 30px;
+  padding-bottom: 30px;
 }
 
 .header-logo {
@@ -77,8 +79,6 @@ ul {
   list-style: none;
   display: flex;
   align-items: center;
-  font-weight: 600;
-  font-size: 16px;
 }
 
 li {
@@ -91,7 +91,7 @@ a {
   -webkit-transition: 0.2s opacity;
   transition: 0.2s opacity;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .header-menu__buttons {
@@ -104,21 +104,24 @@ a {
 .discuss-button {
   width: 200px;
   padding: 13px 0;
-  font-weight: 600;
-  font-size: 16px;
+  font-family: var(--font-2);
+  font-weight: var(--weight-semibold);
+  font-size: var(--size-medium);
   line-height: 150%;
-  color: #171717;
+  background: var(--color-white);
   cursor: pointer;
   margin-right: 50px;
+  border: none;
 }
 
 .nav-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #171717;
   border: none;
   cursor: pointer;
+  background: transparent;
+  outline: none;
 }
 
 .nav-button__icon {
@@ -128,12 +131,6 @@ a {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-}
-
-@media (width <= 1919px) {
-  .container {
-    max-width: 1350px;
-  }
 }
 
 @media (width <= 1250px) {
@@ -157,17 +154,12 @@ a {
     height: 21px;
   }
 
-  ul {
-    font-size: 14px;
-  }
-
   li {
     padding-right: 17px;
   }
 
   .discuss-button {
     margin-right: 17px;
-    font-size: 14px;
     width: 163px;
   }
 
@@ -177,8 +169,9 @@ a {
   }
 }
 @media (width <= 760px) {
-  .container {
+  .header {
     padding-top: 25px;
+    padding-bottom: 25px;
   }
 
   ul {
